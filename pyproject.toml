@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "readme-preflight"
+version = "0.1.0"
+description = "Check README links and clone commands against a committed Git tree"
+requires-python = ">=3.10"
+dependencies = ["markdown-it-py>=4,<5"]
+readme = "README.md"
+license = {file = "LICENSE"}
+
+[project.scripts]
+readme-preflight = "preflight:main"
+
+[tool.setuptools]
+py-modules = ["preflight"]
