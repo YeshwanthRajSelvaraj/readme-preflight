@@ -5,6 +5,7 @@ import json
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
+import shlex
 import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
@@ -27,12 +28,39 @@ def github_name(value):
     return match[1] if match else None
 
 
+def clone_target(arguments):
+    """Stop at the first positional argument. Skip unknown options conservatively."""
+    try:
+        args = iter(shlex.split(arguments))
+    except ValueError:
+        return None
+    values = {"--depth", "-b", "--branch", "--filter", "--origin", "-o",
+              "-c", "--config", "--shallow-since", "--shallow-exclude"}
+    flags = {"--single-branch", "--no-single-branch", "--recursive",
+             "--recurse-submodules", "--no-tags", "--no-checkout", "-n",
+             "--bare", "--mirror", "--quiet", "-q", "--verbose", "-v", "--sparse"}
+    for arg in args:
+        if arg == "--":
+            return next(args, None)
+        if arg in values:
+            next(args, None)
+        elif arg in flags or ("=" in arg and arg.partition("=")[0] in values):
+            continue
+        elif arg.startswith("-"):
+            return None
+        else:
+            return arg
+    return None
+
+
 def clones(block, first, repo):
     for line, command in enumerate(block.splitlines(), first):
-        match = re.match(r"^\s*(?:\$\s+)?git\s+clone\s+(\S+)", command)
+        match = re.match(r"^\s*(?:\$\s+)?git\s+clone\s+(.+)", command)
         if not match:
             continue
-        target = match[1].strip("'\"")
+        target = clone_target(match[1])
+        if not target:
+            continue
         name = github_name(target)
         if target.startswith(("<", "$")) or (
             name and name.split("/")[0].lower() in {"yourusername", "your-username", "your-org"}

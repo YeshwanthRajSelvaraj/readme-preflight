@@ -4,3 +4,5 @@ __pycache__/
 build/
 dist/
 .env
+.pytest_cache/
+.ruff_cache/

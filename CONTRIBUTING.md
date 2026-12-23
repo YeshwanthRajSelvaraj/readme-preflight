@@ -14,4 +14,4 @@ readme-preflight --repo YeshwanthRajSelvaraj/readme-preflight
 
 The CLI reads HEAD. Use unit tests while editing uncommitted rules. Add a failing example and a clean counterpart for each new rule. Keep checks offline and avoid executing commands from Markdown.
 
-Good first contributions include tests for quoted paths and support for clone options such as `--depth 1`. Explain any changes to JSON output or exit codes in your pull request.
+For new clone flags, test both a correct repository and a mismatch. Unknown options are skipped to avoid mistaking option values for URLs.

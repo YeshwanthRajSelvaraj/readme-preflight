@@ -22,6 +22,21 @@ class Rules(unittest.TestCase):
         self.assertEqual(github_name("git@github.com:alice/demo.git"), "alice/demo")
         self.assertFalse(self.scan("    git clone git@github.com:Alice/Demo.git"))
 
+    def test_clone_options(self):
+        for flags in ("--depth 1", "--depth=1 --single-branch", "-b main",
+                      "--filter=blob:none --recurse-submodules", "--"):
+            with self.subTest(flags=flags):
+                command = f'    git clone {flags} "https://github.com/alice/old.git" local'
+                self.assertEqual(self.scan(command)[0].rule, "clone")
+                self.assertFalse(self.scan(command.replace("old", "demo")))
+
+    def test_unknown_option_or_incomplete_input(self):
+        for arguments in ("--unknown https://github.com/alice/old", "--depth", "'unclosed"):
+            self.assertFalse(self.scan("    git clone " + arguments))
+
+    def test_clone_does_not_read_destination_as_source(self):
+        self.assertFalse(self.scan("    git clone ./vendor https://github.com/alice/old"))
+
     def test_example(self):
         self.assertEqual(self.scan("    git clone <repo-url>")[0].rule, "placeholder")
 

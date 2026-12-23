@@ -11,7 +11,7 @@ A project I reviewed had a working build and a clone command pointing to a delet
 Requires Git and Python 3.10 or newer. In a virtual environment, install from source and run the checker from any Git repository.
 
 ```sh
-python -m pip install "git+https://github.com/YeshwanthRajSelvaraj/readme-preflight.git@v0.1.0"
+python -m pip install "git+https://github.com/YeshwanthRajSelvaraj/readme-preflight.git@v0.2.0"
 readme-preflight
 ```
 
@@ -64,7 +64,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install "git+https://github.com/YeshwanthRajSelvaraj/readme-preflight.git@v0.1.0"
+      - run: python -m pip install "git+https://github.com/YeshwanthRajSelvaraj/readme-preflight.git@v0.2.0"
       - run: readme-preflight
 ```
 
@@ -84,6 +84,6 @@ flowchart LR
 
 The checker resolves relative Markdown links and images, including reference links, against the committed tree. It uses case-sensitive names even on Windows. Link line numbers identify the start of the containing Markdown block.
 
-It checks simple `git clone URL` commands in code blocks and recognizes common placeholder owners. GitHub HTTPS and SSH origins are supported. With no recognized origin, provide `--repo` to enable repository comparisons. A deliberate clone of a dependency can trigger a finding.
+It checks single-line `git clone` commands in code blocks, including `--depth 1`, `--single-branch`, `--branch` and `--filter=blob:none`. Unknown flags are skipped conservatively. GitHub HTTPS and SSH origins are supported. With no recognized origin, provide `--repo` to enable repository comparisons. A deliberate clone of a dependency can trigger a finding.
 
 External URLs, HTML attributes, heading anchors, absolute paths and complex shell commands are outside this version's scope. The checker never executes README commands.

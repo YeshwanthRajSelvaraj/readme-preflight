@@ -1,15 +1,23 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "readme-preflight"
-version = "0.1.0"
+version = "0.2.0"
 description = "Check README links and clone commands against a committed Git tree"
 requires-python = ">=3.10"
 dependencies = ["markdown-it-py>=4,<5"]
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Yeshwanth Raj Selvaraj" }]
+keywords = ["git", "markdown", "readme", "documentation", "cli"]
+
+[project.urls]
+Source = "https://github.com/YeshwanthRajSelvaraj/readme-preflight"
+Issues = "https://github.com/YeshwanthRajSelvaraj/readme-preflight/issues"
+Releases = "https://github.com/YeshwanthRajSelvaraj/readme-preflight/releases"
 
 [project.scripts]
 readme-preflight = "preflight:main"
