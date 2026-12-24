@@ -87,3 +87,7 @@ The checker resolves relative Markdown links and images, including reference lin
 It checks single-line `git clone` commands in code blocks, including `--depth 1`, `--single-branch`, `--branch` and `--filter=blob:none`. Unknown flags are skipped conservatively. GitHub HTTPS and SSH origins are supported. With no recognized origin, provide `--repo` to enable repository comparisons. A deliberate clone of a dependency can trigger a finding.
 
 External URLs, HTML attributes, heading anchors, absolute paths and complex shell commands are outside this version's scope. The checker never executes README commands.
+
+---
+
+If you find this project useful, please consider giving it a ⭐ star!
